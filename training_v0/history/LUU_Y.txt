@@ -1,0 +1,8 @@
+Thư mục này chứa LỊCH SỬ HUẤN LUYỆN, được tạo tự động khi chạy tools\log_history.py và tools\group_eval.py:
+
+  training_history.csv   mỗi lần chạy một dòng (mở bằng Excel). Nếu đang mở file này trong Excel
+                         thì script sẽ ghi tạm vào training_history_<thời gian>.csv.
+  runs\<run_id>\         bản sao kết quả của lần chạy đó (báo cáo, dự đoán, đường cong, model...),
+                         để lần chạy sau không ghi đè mất.
+
+Đừng xóa thư mục này nếu muốn giữ dấu vết các lần train.

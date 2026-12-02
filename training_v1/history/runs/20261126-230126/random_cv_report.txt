@@ -1,0 +1,68 @@
+KET QUA DANH GIA THEO NHOM (khong ro ri)
+
+Fold 1: train 152 (BAT=35 TAT=34 unk=56 Noi=27) | val 27 (BAT=6 TAT=6 unk=10 Noi=5) | test 45 (BAT=11 TAT=10 unk=16 Noi=8)
+        nhom test: 72pqmor4, 72pqnpj2, 72pqr634, 72rbrqsv, 72rc2nja, 72rc5q4o, 72rc8o5q, 72u1c0m5, 72u1dgrs, 72u1ekfm, 72u1h5qs, 72u1i4aa, 72u1lvpn, 72u1ni3g, 72u1q30b, 72u1uap0, 72u48171, 72u48q5f, 72u626or, 72u6club, dat, quang, tuoi
+Fold 2: train 152 (BAT=35 TAT=34 unk=56 Noi=27) | val 27 (BAT=6 TAT=6 unk=10 Noi=5) | test 45 (BAT=11 TAT=10 unk=16 Noi=8)
+        nhom test: 72pqlg41, 72pqmor4, 72pqnpj2, 72pqr634, 72rbrqsv, 72rbvf8o, 72rc4d67, 72rc5q4o, 72u021s1, 72u1crnf, 72u1dgrs, 72u1h5qs, 72u1i4aa, 72u1ni3g, 72u1onkb, 72u1uap0, 72u2jp1p, 72u45qqa, 72u48171, 72u48q5f, 72u626or, 72u6club, dat, quang
+Fold 3: train 152 (BAT=36 TAT=34 unk=55 Noi=27) | val 27 (BAT=6 TAT=6 unk=10 Noi=5) | test 45 (BAT=10 TAT=10 unk=17 Noi=8)
+        nhom test: 72pqmor4, 72pqnpj2, 72pqr634, 72rbrqsv, 72rc5q4o, 72rc8o5q, 72u021s1, 72u1dgrs, 72u1ekfm, 72u1h5qs, 72u1lvpn, 72u1ni3g, 72u1onkb, 72u1q30b, 72u1uap0, 72u2jp1p, 72u45qqa, 72u48q5f, 72u626or, 72u6club, dat, quang, tuoi
+Fold 4: train 152 (BAT=36 TAT=34 unk=55 Noi=27) | val 27 (BAT=6 TAT=6 unk=10 Noi=5) | test 45 (BAT=10 TAT=10 unk=17 Noi=8)
+        nhom test: 72pqlg41, 72pqmor4, 72pqnpj2, 72pqr634, 72rbrqsv, 72rbvf8o, 72rc4d67, 72rc5q4o, 72u021s1, 72u1crnf, 72u1dgrs, 72u1ekfm, 72u1h5qs, 72u1i4aa, 72u1lvpn, 72u1ni3g, 72u1onkb, 72u2jp1p, 72u45qqa, 72u48q5f, 72u626or, 72u6club, dat, quang
+Fold 5: train 153 (BAT=36 TAT=34 unk=56 Noi=27) | val 27 (BAT=6 TAT=6 unk=10 Noi=5) | test 44 (BAT=10 TAT=10 unk=16 Noi=8)
+        nhom test: 72pqlg41, 72pqmor4, 72pqnpj2, 72pqr634, 72rbrqsv, 72rbvf8o, 72rc2nja, 72rc4d67, 72rc5q4o, 72rc8o5q, 72u1dgrs, 72u1ekfm, 72u1i4aa, 72u1ni3g, 72u1q30b, 72u1r9ud, 72u1uap0, 72u2jp1p, 72u45qqa, 72u626or, 72u6club, dat, quang
+
+Fold 1: accuracy=0.8444 macro_f1=0.8555 (test 45 clip, nhom ['72pqmor4', '72pqnpj2', '72pqr634', '72rbrqsv', '72rc2nja', '72rc5q4o', '72rc8o5q', '72u1c0m5', '72u1dgrs', '72u1ekfm', '72u1h5qs', '72u1i4aa', '72u1lvpn', '72u1ni3g', '72u1q30b', '72u1uap0', '72u48171', '72u48q5f', '72u626or', '72u6club', 'dat', 'quang', 'tuoi'])
+Fold 2: accuracy=0.9333 macro_f1=0.9418 (test 45 clip, nhom ['72pqlg41', '72pqmor4', '72pqnpj2', '72pqr634', '72rbrqsv', '72rbvf8o', '72rc4d67', '72rc5q4o', '72u021s1', '72u1crnf', '72u1dgrs', '72u1h5qs', '72u1i4aa', '72u1ni3g', '72u1onkb', '72u1uap0', '72u2jp1p', '72u45qqa', '72u48171', '72u48q5f', '72u626or', '72u6club', 'dat', 'quang'])
+Fold 3: accuracy=0.8222 macro_f1=0.8269 (test 45 clip, nhom ['72pqmor4', '72pqnpj2', '72pqr634', '72rbrqsv', '72rc5q4o', '72rc8o5q', '72u021s1', '72u1dgrs', '72u1ekfm', '72u1h5qs', '72u1lvpn', '72u1ni3g', '72u1onkb', '72u1q30b', '72u1uap0', '72u2jp1p', '72u45qqa', '72u48q5f', '72u626or', '72u6club', 'dat', 'quang', 'tuoi'])
+Fold 4: accuracy=0.8000 macro_f1=0.8138 (test 45 clip, nhom ['72pqlg41', '72pqmor4', '72pqnpj2', '72pqr634', '72rbrqsv', '72rbvf8o', '72rc4d67', '72rc5q4o', '72u021s1', '72u1crnf', '72u1dgrs', '72u1ekfm', '72u1h5qs', '72u1i4aa', '72u1lvpn', '72u1ni3g', '72u1onkb', '72u2jp1p', '72u45qqa', '72u48q5f', '72u626or', '72u6club', 'dat', 'quang'])
+Fold 5: accuracy=0.9091 macro_f1=0.9079 (test 44 clip, nhom ['72pqlg41', '72pqmor4', '72pqnpj2', '72pqr634', '72rbrqsv', '72rbvf8o', '72rc2nja', '72rc4d67', '72rc5q4o', '72rc8o5q', '72u1dgrs', '72u1ekfm', '72u1i4aa', '72u1ni3g', '72u1q30b', '72u1r9ud', '72u1uap0', '72u2jp1p', '72u45qqa', '72u626or', '72u6club', 'dat', 'quang'])
+
+Accuracy trung binh 5 fold: 0.8618 +- 0.0511 (thap nhat 0.8000, cao nhat 0.9333)
+Accuracy gop tat ca fold: 0.8616 | macro F1 trung binh: 0.8692
+
+Confusion matrix cong don (hang = that, cot = du doan):
+             BAT_DEN   TAT_DEN   unknown     Noise
+BAT_DEN           47         1         3         1
+TAT_DEN            4        40         6         0
+unknown            8         4        68         2
+Noise              1         0         1        38
+
+Do chinh xac theo tung nhom (moi nhom nam o dung mot fold test), thap -> cao:
+  72u1lvpn       0/1   =   0.0%
+  72u48171       0/1   =   0.0%
+  72u1crnf       0/1   =   0.0%
+  72u1uap0       1/3   =  33.3%
+  72u1c0m5       1/2   =  50.0%
+  quang          4/6   =  66.7%
+  72pqmor4       3/3   = 100.0%
+  72pqnpj2       3/3   = 100.0%
+  72pqr634       1/1   = 100.0%
+  72rbrqsv       1/1   = 100.0%
+  72rc2nja       2/2   = 100.0%
+  72rc5q4o       1/1   = 100.0%
+  72rc8o5q       2/2   = 100.0%
+  72u1dgrs       1/1   = 100.0%
+  72u1ekfm       1/1   = 100.0%
+  72u1h5qs       1/1   = 100.0%
+  72u1i4aa       1/1   = 100.0%
+  72u1ni3g       1/1   = 100.0%
+  72u1q30b       2/2   = 100.0%
+  72u48q5f       2/2   = 100.0%
+  72u626or       5/5   = 100.0%
+  72u6club       2/2   = 100.0%
+  dat            1/1   = 100.0%
+  tuoi           1/1   = 100.0%
+  72pqlg41       1/1   = 100.0%
+  72rbvf8o       1/1   = 100.0%
+  72rc4d67       1/1   = 100.0%
+  72u021s1       1/1   = 100.0%
+  72u1onkb       1/1   = 100.0%
+  72u2jp1p       2/2   = 100.0%
+  72u45qqa       2/2   = 100.0%
+  72u1r9ud       1/1   = 100.0%
+
+Recall / precision tung lop:
+  BAT_DEN  recall=0.904  precision=0.783  (n=52)
+  TAT_DEN  recall=0.800  precision=0.889  (n=50)
+  unknown  recall=0.829  precision=0.872  (n=82)
+  Noise    recall=0.950  precision=0.927  (n=40)
