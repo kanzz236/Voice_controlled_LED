@@ -1,85 +1,196 @@
-# Bộ chạy lại huấn luyện (training_v0) và lưu lịch sử
+# Training v1 – Microphone Dataset
 
-Dùng đúng **code v0 và dataset_1s trong `training_v0.zip` của bạn** (5 file trong `src/` giống hệt bản gốc, mình không sửa), thêm:
-- cách đặt thư mục để chạy được, và các câu lệnh chạy;
-- `tools/log_history.py`: **file lưu lịch sử train** (một dòng mỗi lần chạy + bản sao kết quả);
-- `tools/group_eval.py`: tính accuracy **không rò rỉ** (chia theo nhóm), vì cách chia ngẫu nhiên của v0 thường cho số cao hơn thực tế;
-- `tools/check_env.py`: kiểm tra thư viện và dữ liệu trước khi chạy.
+## 1. Dataset
 
-## 1. Đặt file
-Giải nén bộ này **đè lên thư mục `training_v0` của bạn** (chỗ đang có `dataset_1s\` và `src\`). Kết quả:
-```
-training_v0\
-  dataset_1s\            (của bạn, không kèm trong bộ này)
-  src\                   model.py preprocessing.py split_dataset.py train.py evaluate.py  (v0 gốc)
-  tools\                 check_env.py log_history.py group_eval.py history_utils.py
-  history\               (sẽ chứa lịch sử train)
-  run_v0.bat  requirements.txt  README.md
-  training\              (tự tạo khi chạy: processed\ models\ logs\ evaluation\)
-```
-**Kiểm tra nhanh đã đúng chỗ chưa:** chạy `dir` trong thư mục đó, phải thấy cả `README.md`, `requirements.txt`, `run_v0.bat`, `src`, `tools` và `dataset_1s`. Nếu thấy thêm một thư mục `training_v0` lồng bên trong thì `cd training_v0` vào tiếp (và nhớ chép `dataset_1s` vào cùng chỗ).
+Training v1 sử dụng dataset microphone gồm 1084 clip âm thanh và 78 nhóm được xác định từ tên file.
 
-Lý do cần bố cục này: `split_dataset.py` và `train.py` v0 dùng đường dẫn `training/...` tính từ thư mục đang đứng, còn `evaluate.py` đòi nằm ở `<gốc>\training\src\`. Vì vậy **luôn chạy lệnh từ thư mục `training_v0`**, và `run_v0.bat` tự chép `evaluate.py` vào `training\src\`.
+Dataset được sử dụng để đánh giá model v0.1 trong điều kiện thu âm đa dạng hơn và nghiên cứu khả năng tổng quát hóa trên các nhóm chưa xuất hiện trong tập huấn luyện.
 
-## 2. Cài thư viện (một lần)
-```
-cd C:\đường\dẫn\tới\training_v0
-python -m pip install -r requirements.txt
-python tools\check_env.py
+| Class | Number of clips | Number of groups |
+|---|---:|---:|
+| BAT_DEN | 280 | 21 |
+| TAT_DEN | 263 | 23 |
+| unknown | 421 | 53 |
+| Noise | 120 | 8 |
+| **Total** | **1084** | **78** |
+
+Một nhóm có thể xuất hiện ở nhiều lớp, vì vậy tổng số nhóm theo từng lớp không bằng số nhóm duy nhất của dataset.
+
+## 2. Model configuration
+
+- Model: Improved DS-CNN v0.1.
+- Profile: `v01`.
+- Input: MFCC (63 × 13 × 1).
+- CMN: Enabled.
+- Output: 4 classes.
+- Online MFCC augmentation: Enabled.
+- Class weighting: Enabled.
+
+Chi tiết kiến trúc mô hình được trình bày tại [README chính](../README.md).
+
+## 3. Group 5-Fold Cross-Validation
+
+### Training command
+
+```powershell
+python .\tools\group_eval.py --profile v01 --cmn
 ```
 
-## 3. Chạy
-**Cách nhanh (một lệnh).** Trong PowerShell phải có `.\` ở đầu (PowerShell không chạy file ở thư mục hiện tại nếu thiếu):
-```
-.\run_v0.bat "v0 goc tren dataset_1s"
-```
-(Trong Command Prompt thì gõ `run_v0.bat "v0 goc tren dataset_1s"`.)
-**Hoặc từng bước (PowerShell):**
-```
-python src\preprocessing.py --data_dir dataset_1s --output_dir training\processed
-python src\split_dataset.py
-python src\train.py
-mkdir training\src -Force; copy src\evaluate.py training\src\evaluate.py -Force
-python training\src\evaluate.py
-python tools\log_history.py --note "v0 goc, chia ngau nhien theo clip"
-python tools\group_eval.py --note "v0 goc, chia theo nhom"
-```
-Chỉ xem cách chia nhóm (nhanh, không cần TensorFlow): `python tools\group_eval.py --dry-run`
+Group Cross-Validation đảm bảo các nhóm được xác định từ tên file không xuất hiện đồng thời trong tập train, validation và test.
 
-**So sánh thêm (đều chia theo nhóm, đều được ghi vào lịch sử):**
-```
-python tools\group_eval.py --profile v2 --note "model cai tien + augmentation"
-python tools\group_eval.py --profile v0 --cmn --note "v0 + tru trung binh MFCC moi clip"
-python tools\group_eval.py --profile v2 --cmn --note "v2 + cmn"
-```
-- `--profile v2`: model DS-CNN cải tiến (`tools\model_v2.py`) + augmentation + class_weight + early stopping theo val_accuracy.
-- `--cmn`: trừ trung bình theo thời gian của từng hệ số MFCC trong mỗi clip.
-Cột `model_version` và `features` trong lịch sử cho biết lần chạy dùng tổ hợp nào.
-Báo cáo của mỗi lần chạy có thêm mục **độ chính xác theo từng nhóm** (từng người/phiên thu), để thấy nhóm nào làm kéo điểm xuống.
+Phương pháp này được sử dụng để đánh giá khả năng tổng quát hóa trên các nhóm chưa xuất hiện trong quá trình huấn luyện.
 
-**Chạy trên dataset khác (ví dụ dataset mới `spk01`–`spk15`) mà không ghi đè dữ liệu cũ:**
+### Evaluation results
+
+| Metric | Result |
+|---|---:|
+| Mean accuracy | 63.60% |
+| Standard deviation | 6.25% |
+| Minimum fold accuracy | 54.35% |
+| Maximum fold accuracy | 70.77% |
+| Overall accuracy | 63.56% |
+| Mean Macro F1 | 0.6402 |
+
+### Confusion Matrix
+
+Rows: Actual labels. Columns: Predicted labels.
+
+| Actual / Predicted | BAT_DEN | TAT_DEN | unknown | Noise |
+|---|---:|---:|---:|---:|
+| BAT_DEN | **204** | 26 | 49 | 1 |
+| TAT_DEN | 32 | **145** | 81 | 5 |
+| unknown | 62 | 76 | **240** | 43 |
+| Noise | 2 | 0 | 18 | **100** |
+
+### Precision and Recall
+
+| Class | Precision | Recall | Support |
+|---|---:|---:|---:|
+| BAT_DEN | 0.680 | 0.729 | 280 |
+| TAT_DEN | 0.587 | 0.551 | 263 |
+| unknown | 0.619 | 0.570 | 421 |
+| Noise | 0.671 | 0.833 | 120 |
+
+## 4. Random 5-Fold Cross-Validation
+
+### Training command
+
+```powershell
+python .\tools\train_full.py --profile v01 --cmn --note "training_v1 - microphone dataset - v01 + cmn"
 ```
-python src\preprocessing.py --data_dir "<thư mục dataset_1s mới>" --output_dir training\processed_new
-python tools\group_eval.py --data_dir "<thư mục dataset_1s mới>" --npz training\processed_new\mfcc_dataset.npz --profile v2 --cmn --note "dataset moi"
+
+### Evaluation results
+
+| Metric | Result |
+|---|---:|
+| Mean accuracy | 88.56% |
+| Standard deviation | 0.91% |
+| Minimum fold accuracy | 87.04% |
+| Maximum fold accuracy | 89.40% |
+| Overall accuracy | 88.56% |
+| Mean Macro F1 | 0.8869 |
+
+### Confusion Matrix
+
+| Actual / Predicted | BAT_DEN | TAT_DEN | unknown | Noise |
+|---|---:|---:|---:|---:|
+| BAT_DEN | **263** | 7 | 10 | 0 |
+| TAT_DEN | 3 | **242** | 15 | 3 |
+| unknown | 27 | 32 | **347** | 15 |
+| Noise | 1 | 1 | 10 | **108** |
+
+### Precision and Recall
+
+| Class | Precision | Recall | Support |
+|---|---:|---:|---:|
+| BAT_DEN | 0.895 | 0.939 | 280 |
+| TAT_DEN | 0.858 | 0.920 | 263 |
+| unknown | 0.908 | 0.824 | 421 |
+| Noise | 0.857 | 0.900 | 120 |
+
+## 5. Final Training
+
+### Training command
+
+```powershell
+python .\tools\train_full.py --profile v01 --cmn --folds 0 --final --note "training_v1 - v01 + cmn final"
 ```
-`--data_dir` và `--npz` phải cùng một dataset (data_dir dùng để lấy dấu vân tay dataset ghi vào lịch sử).
-Đổi `--seed 11` (hoặc 22, 33) để kiểm tra độ ổn định: seed đổi cả cách chia fold lẫn khởi tạo model.
 
-## 4. Accuracy ra ở đâu
-| Nơi | Số liệu | Ý nghĩa |
-|---|---|---|
-| Cuối `evaluate.py` | `Test accuracy` | Chia ngẫu nhiên theo clip, tập test nhỏ (~34 clip) nên dao động nhiều và có thể lạc quan |
-| Cuối `group_eval.py` | Accuracy trung bình 5 fold ± độ lệch chuẩn | Mỗi nhóm (người/phiên thu) chỉ ở một phía, đáng tin hơn |
-| `history\training_history.csv` | Mọi lần chạy | So sánh theo thời gian |
+### Training results
 
-## 5. File lịch sử `history\training_history.csv`
-Mỗi lần chạy `log_history.py` hoặc `group_eval.py` thêm một dòng, gồm: mã lần chạy (`run_id`), ghi chú (`note`), loại (`kind`: `pipeline_v0` hoặc `group_cv`), cách chia (`split`), `accuracy`, `macro_f1`, `test_loss`, số clip mỗi tập, số epoch đã chạy và epoch tốt nhất, `seed`, `epochs_max`, `batch_size`, `learning_rate`, số clip mỗi lớp, **dấu vân tay dataset** (`dataset_fingerprint`), **mã băm từng file code** (`script_hashes`, để biết lần chạy đó dùng phiên bản code nào), phiên bản thư viện (`env`) và thư mục bản sao kết quả (`artifacts`).
-Bản sao (`history\runs\<run_id>\`) gồm báo cáo, `test_predictions.csv`, ảnh đường cong và ma trận nhầm lẫn, log từng epoch, `best_model.keras`, `normalization.npz`, `run_info.json`.
-Để so sánh hai lần chạy: nếu `dataset_fingerprint` và `script_hashes` giống nhau mà `seed` khác nhau thì chênh lệch đến từ seed.
+| Metric | Result |
+|---|---:|
+| Total samples | 1084 |
+| Training samples | 975 |
+| Validation samples | 109 |
+| Validation accuracy | 89.91% |
 
-## 6. Những điều cần biết
-- Dataset trong zip này là bản cũ (224 clip: BAT_DEN 52, TAT_DEN 50, unknown 82, Noise 40), tên file có mã phiên thu (`BAT_DEN.72rc4d67 (1).wav`) hoặc tên người (`Quang (3).wav`). `group_eval.py` suy ra **32 nhóm** từ tên file; mã phiên thu dùng chung giữa các lớp nên một nhóm có thể có clip ở nhiều lớp.
-- **Mã nhóm gần như trùng với nhãn lớp trong dataset cũ này:** 29/32 nhóm chỉ có một lớp, và nếu chỉ biết mã nhóm rồi đoán lớp chiếm đa số của nhóm thì đúng 204/224 clip (91%). Nghĩa là khi chia ngẫu nhiên, model có thể "nhận ra phiên thu" thay vì nghe nội dung lệnh, nên accuracy cao; chia theo nhóm thì mất đường tắt đó. Muốn đánh giá đáng tin cần dữ liệu mà **mỗi người/phiên thu nói đủ cả 4 lớp**.
-- Với dataset này, một số lớp chỉ có vài nhóm (Noise: 5 nhóm), nên mỗi fold test rất nhỏ và nhiễu.
-- `train.py` v0 có `SEED = 2026` cố định. Muốn chạy seed khác, sửa dòng đó; mã băm mới sẽ được ghi vào lịch sử.
-- **Chưa được thử trên TensorFlow/librosa thật**: mình chỉ kiểm tra cú pháp, chạy `split_dataset.py` v0 gốc, `--dry-run`, và toàn bộ phần ghi lịch sử/báo cáo bằng dữ liệu và kết quả giả. Phần huấn luyện thật (model, `fit`) chưa chạy ở phía mình.
+### Saved model
+
+`training/models_full/v01_cmn/`
+
+Validation accuracy không đại diện cho độ chính xác trên người nói mới vì tập validation được chia ngẫu nhiên theo clip.
+
+## 6. Comparison of Evaluation Methods
+
+| Metric | Random 5-Fold | Group 5-Fold |
+|---|---:|---:|
+| Mean accuracy | 88.56% | 63.60% |
+| Standard deviation | 0.91% | 6.25% |
+| Overall accuracy | 88.56% | 63.56% |
+| Mean Macro F1 | 0.8869 | 0.6402 |
+| BAT_DEN Recall | 93.9% | 72.9% |
+| TAT_DEN Recall | 92.0% | 55.1% |
+| unknown Recall | 82.4% | 57.0% |
+| Noise Recall | 90.0% | 83.3% |
+
+Chênh lệch Mean Accuracy giữa Random CV và Group CV là 24.96 điểm phần trăm.
+
+Kết quả cho thấy mô hình đạt độ chính xác cao khi chia ngẫu nhiên theo clip nhưng gặp khó khăn hơn khi nhận diện các nhóm chưa xuất hiện trong tập huấn luyện.
+
+## 7. Comparison with Training v0
+
+So sánh cùng model v0.1 kết hợp CMN:
+
+| Metric | Training v0 | Training v1 |
+|---|---:|---:|
+| Dataset size | 224 | 1084 |
+| Random CV mean accuracy | 88.86% | 88.56% |
+| Random CV standard deviation | 3.68% | 0.91% |
+| Random CV Macro F1 | 0.8964 | 0.8869 |
+| Group CV mean accuracy | Not reported | 63.60% |
+| Final validation accuracy | 95.65% | 89.91% |
+
+Dataset tăng khoảng 4.84 lần so với training v0.
+
+Random CV Accuracy gần như được duy trì, đồng thời độ biến động giữa các fold giảm đáng kể.
+
+Do hai phiên bản sử dụng dataset khác nhau, không thể kết luận trực tiếp rằng việc giảm validation accuracy đồng nghĩa với chất lượng mô hình giảm.
+
+## 8. Analysis and Limitations
+
+- Model có khả năng nhận diện tốt trên dữ liệu được chia ngẫu nhiên theo clip.
+- Khả năng tổng quát hóa trên nhóm mới vẫn còn hạn chế.
+- TAT_DEN là lớp có Recall thấp nhất trong Group CV.
+- Một số mẫu unknown bị nhận diện nhầm thành lệnh điều khiển.
+- Kết quả Group CV phụ thuộc vào độ chính xác của việc xác định nhóm từ tên file.
+- Cần xác minh mỗi người nói chỉ thuộc một nhóm trước khi khẳng định đây là đánh giá speaker-independent.
+
+Group Cross-Validation được ưu tiên làm tiêu chí đánh giá khả năng tổng quát hóa của các phiên bản tiếp theo.
+
+## 9. Training history
+
+- `history/training_history.csv`
+- `history/runs/20261127-134644/group_cv_report.txt`
+
+## 10. Conclusion
+
+Training v1 đạt:
+
+- Random CV Accuracy: 88.56%.
+- Group CV Accuracy: 63.60%.
+- Final Validation Accuracy: 89.91%.
+
+Các kết quả cho thấy cần tiếp tục cải thiện khả năng nhận diện trên nhóm mới, đặc biệt đối với TAT_DEN và unknown.
+
+Hướng phát triển tiếp theo là tăng cường dữ liệu bằng waveform augmentation, cải thiện tính đa dạng của dữ liệu thu âm và đánh giá mô hình bằng cùng phương pháp Group Cross-Validation.
