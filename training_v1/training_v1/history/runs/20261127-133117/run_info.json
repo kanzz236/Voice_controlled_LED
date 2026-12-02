@@ -1,0 +1,1126 @@
+{
+  "model_version": "v01",
+  "features": "cmn",
+  "seed": 2026,
+  "epochs_max": 150,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "class_counts": {
+    "BAT_DEN": 280,
+    "Noise": 120,
+    "TAT_DEN": 263,
+    "unknown": 421
+  },
+  "dataset_fingerprint": "6c94b8464f33",
+  "script_hashes": {
+    "evaluate.py": "9d8210e0e783",
+    "model.py": "24826914d361",
+    "preprocessing.py": "01ce98789552",
+    "split_dataset.py": "ae00a770f0b8",
+    "train.py": "7cad8fbdbd7d",
+    "train_full.py": "cf4b254820ef"
+  },
+  "env": {
+    "python": "3.12.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.1",
+    "librosa": "1.0.0",
+    "soundfile": "0.14.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "run_id": "20261127-133117",
+  "timestamp": "20261127-133117",
+  "kind": "random_cv",
+  "note": "training_v1 - microphone dataset - v01 + cmn",
+  "split": "random_clip_5fold",
+  "accuracy": 0.8855948114012631,
+  "accuracy_std": 0.00913397831066521,
+  "accuracy_pooled": 0.8856088560885609,
+  "macro_f1": 0.886901286670555,
+  "test_loss": 0.3527784705162048,
+  "n_folds": 5,
+  "n_test": 1084,
+  "epochs_run": 99.6,
+  "folds": [
+    {
+      "fold": 1,
+      "n_test": 217,
+      "accuracy": 0.8894009216589862,
+      "macro_f1": 0.8882121168305379,
+      "per_group": {
+        "72pqlg41": [
+          1,
+          1
+        ],
+        "72pqmor4": [
+          2,
+          2
+        ],
+        "72pqnpj2": [
+          2,
+          2
+        ],
+        "72u021s1": [
+          1,
+          1
+        ],
+        "72u1ni3g": [
+          1,
+          1
+        ],
+        "72u1onkb": [
+          1,
+          1
+        ],
+        "72u1q30b": [
+          1,
+          1
+        ],
+        "72u1uap0": [
+          2,
+          2
+        ],
+        "72u48171": [
+          1,
+          1
+        ],
+        "72u48q5f": [
+          2,
+          2
+        ],
+        "72u626or": [
+          1,
+          1
+        ],
+        "72u6club": [
+          4,
+          4
+        ],
+        "bat_den_test_d30_0004": [
+          1,
+          1
+        ],
+        "dat": [
+          4,
+          6
+        ],
+        "den_tat2": [
+          1,
+          1
+        ],
+        "quang": [
+          4,
+          4
+        ],
+        "spk00": [
+          7,
+          9
+        ],
+        "spk01": [
+          31,
+          38
+        ],
+        "spk02": [
+          25,
+          28
+        ],
+        "spk03": [
+          28,
+          30
+        ],
+        "spk04": [
+          12,
+          14
+        ],
+        "spk05": [
+          5,
+          8
+        ],
+        "spk06": [
+          6,
+          7
+        ],
+        "spk07": [
+          3,
+          3
+        ],
+        "spk08": [
+          2,
+          2
+        ],
+        "spk09": [
+          6,
+          6
+        ],
+        "spk10": [
+          2,
+          3
+        ],
+        "spk11": [
+          7,
+          7
+        ],
+        "spk12": [
+          5,
+          5
+        ],
+        "spk13": [
+          3,
+          3
+        ],
+        "spk14": [
+          4,
+          4
+        ],
+        "spk15": [
+          10,
+          10
+        ],
+        "tac_den2": [
+          1,
+          1
+        ],
+        "tac_dien": [
+          1,
+          1
+        ],
+        "tap_den": [
+          1,
+          1
+        ],
+        "tat_dem": [
+          1,
+          1
+        ],
+        "tat_den_test_d30_0002": [
+          1,
+          1
+        ],
+        "tat_den_test_d30_0004": [
+          1,
+          1
+        ],
+        "tat_lien2": [
+          1,
+          1
+        ],
+        "tat_phen": [
+          1,
+          1
+        ],
+        "tuoi": [
+          0,
+          1
+        ]
+      },
+      "test_loss": 0.38824033737182617,
+      "epochs_run": 87,
+      "best_val_loss": 0.2890947461128235,
+      "test_groups": [
+        "72pqlg41",
+        "72pqmor4",
+        "72pqnpj2",
+        "72u021s1",
+        "72u1ni3g",
+        "72u1onkb",
+        "72u1q30b",
+        "72u1uap0",
+        "72u48171",
+        "72u48q5f",
+        "72u626or",
+        "72u6club",
+        "bat_den_test_d30_0004",
+        "dat",
+        "den_tat2",
+        "quang",
+        "spk00",
+        "spk01",
+        "spk02",
+        "spk03",
+        "spk04",
+        "spk05",
+        "spk06",
+        "spk07",
+        "spk08",
+        "spk09",
+        "spk10",
+        "spk11",
+        "spk12",
+        "spk13",
+        "spk14",
+        "spk15",
+        "tac_den2",
+        "tac_dien",
+        "tap_den",
+        "tat_dem",
+        "tat_den_test_d30_0002",
+        "tat_den_test_d30_0004",
+        "tat_lien2",
+        "tat_phen",
+        "tuoi"
+      ]
+    },
+    {
+      "fold": 2,
+      "n_test": 217,
+      "accuracy": 0.8940092165898618,
+      "macro_f1": 0.8955461359628025,
+      "per_group": {
+        "72pqlg41": [
+          2,
+          2
+        ],
+        "72pqmor4": [
+          3,
+          3
+        ],
+        "72pqr634": [
+          0,
+          1
+        ],
+        "72u021s1": [
+          1,
+          1
+        ],
+        "72u1crnf": [
+          1,
+          1
+        ],
+        "72u1lvpn": [
+          1,
+          1
+        ],
+        "72u1ni3g": [
+          2,
+          2
+        ],
+        "72u1onkb": [
+          2,
+          2
+        ],
+        "72u1q30b": [
+          1,
+          1
+        ],
+        "72u1r9ud": [
+          1,
+          1
+        ],
+        "72u1uap0": [
+          2,
+          2
+        ],
+        "72u2jp1p": [
+          1,
+          1
+        ],
+        "72u48171": [
+          1,
+          1
+        ],
+        "72u626or": [
+          3,
+          4
+        ],
+        "72u6club": [
+          1,
+          1
+        ],
+        "bat_den": [
+          1,
+          1
+        ],
+        "dat": [
+          2,
+          2
+        ],
+        "quang": [
+          4,
+          4
+        ],
+        "spk00": [
+          10,
+          10
+        ],
+        "spk01": [
+          44,
+          48
+        ],
+        "spk02": [
+          23,
+          24
+        ],
+        "spk03": [
+          17,
+          19
+        ],
+        "spk04": [
+          6,
+          8
+        ],
+        "spk05": [
+          5,
+          8
+        ],
+        "spk06": [
+          3,
+          3
+        ],
+        "spk07": [
+          2,
+          2
+        ],
+        "spk08": [
+          4,
+          4
+        ],
+        "spk09": [
+          5,
+          5
+        ],
+        "spk10": [
+          5,
+          5
+        ],
+        "spk11": [
+          7,
+          10
+        ],
+        "spk12": [
+          8,
+          10
+        ],
+        "spk13": [
+          4,
+          4
+        ],
+        "spk14": [
+          7,
+          7
+        ],
+        "spk15": [
+          10,
+          11
+        ],
+        "tat_den_test_d30_0001": [
+          1,
+          1
+        ],
+        "tat_dien": [
+          1,
+          1
+        ],
+        "tuoi": [
+          0,
+          1
+        ],
+        "unknown_test_d30_0002": [
+          0,
+          1
+        ],
+        "unknown_test_d30_0006": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0008": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0010": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0013": [
+          0,
+          1
+        ]
+      },
+      "test_loss": 0.334323525428772,
+      "epochs_run": 108,
+      "best_val_loss": 0.2957483232021332,
+      "test_groups": [
+        "72pqlg41",
+        "72pqmor4",
+        "72pqr634",
+        "72u021s1",
+        "72u1crnf",
+        "72u1lvpn",
+        "72u1ni3g",
+        "72u1onkb",
+        "72u1q30b",
+        "72u1r9ud",
+        "72u1uap0",
+        "72u2jp1p",
+        "72u48171",
+        "72u626or",
+        "72u6club",
+        "bat_den",
+        "dat",
+        "quang",
+        "spk00",
+        "spk01",
+        "spk02",
+        "spk03",
+        "spk04",
+        "spk05",
+        "spk06",
+        "spk07",
+        "spk08",
+        "spk09",
+        "spk10",
+        "spk11",
+        "spk12",
+        "spk13",
+        "spk14",
+        "spk15",
+        "tat_den_test_d30_0001",
+        "tat_dien",
+        "tuoi",
+        "unknown_test_d30_0002",
+        "unknown_test_d30_0006",
+        "unknown_test_d30_0008",
+        "unknown_test_d30_0010",
+        "unknown_test_d30_0013"
+      ]
+    },
+    {
+      "fold": 3,
+      "n_test": 217,
+      "accuracy": 0.8940092165898618,
+      "macro_f1": 0.901874801559154,
+      "per_group": {
+        "72pqmor4": [
+          5,
+          5
+        ],
+        "72pqnpj2": [
+          2,
+          2
+        ],
+        "72pqr634": [
+          1,
+          2
+        ],
+        "72u021s1": [
+          1,
+          1
+        ],
+        "72u1crnf": [
+          1,
+          1
+        ],
+        "72u1dgrs": [
+          2,
+          2
+        ],
+        "72u1ni3g": [
+          2,
+          2
+        ],
+        "72u1uap0": [
+          2,
+          2
+        ],
+        "72u2jp1p": [
+          3,
+          3
+        ],
+        "72u48q5f": [
+          1,
+          2
+        ],
+        "72u626or": [
+          1,
+          1
+        ],
+        "72u6club": [
+          4,
+          4
+        ],
+        "bat_den_test_d30_0001": [
+          0,
+          1
+        ],
+        "dat": [
+          2,
+          2
+        ],
+        "quang": [
+          5,
+          5
+        ],
+        "rat_phien2": [
+          1,
+          1
+        ],
+        "spk00": [
+          6,
+          6
+        ],
+        "spk01": [
+          35,
+          42
+        ],
+        "spk02": [
+          17,
+          17
+        ],
+        "spk03": [
+          29,
+          30
+        ],
+        "spk04": [
+          8,
+          10
+        ],
+        "spk05": [
+          10,
+          13
+        ],
+        "spk06": [
+          3,
+          3
+        ],
+        "spk07": [
+          4,
+          4
+        ],
+        "spk08": [
+          5,
+          5
+        ],
+        "spk09": [
+          3,
+          3
+        ],
+        "spk10": [
+          5,
+          5
+        ],
+        "spk11": [
+          4,
+          10
+        ],
+        "spk12": [
+          10,
+          10
+        ],
+        "spk13": [
+          5,
+          5
+        ],
+        "spk14": [
+          2,
+          2
+        ],
+        "spk15": [
+          9,
+          9
+        ],
+        "tat_den": [
+          1,
+          1
+        ],
+        "tat_den_test_d30_0003": [
+          1,
+          1
+        ],
+        "tat_den_test_d30_0007": [
+          1,
+          1
+        ],
+        "tat_lien": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0005": [
+          0,
+          1
+        ],
+        "unknown_test_d30_0009": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0012": [
+          1,
+          1
+        ]
+      },
+      "test_loss": 0.37662893533706665,
+      "epochs_run": 115,
+      "best_val_loss": 0.42489808797836304,
+      "test_groups": [
+        "72pqmor4",
+        "72pqnpj2",
+        "72pqr634",
+        "72u021s1",
+        "72u1crnf",
+        "72u1dgrs",
+        "72u1ni3g",
+        "72u1uap0",
+        "72u2jp1p",
+        "72u48q5f",
+        "72u626or",
+        "72u6club",
+        "bat_den_test_d30_0001",
+        "dat",
+        "quang",
+        "rat_phien2",
+        "spk00",
+        "spk01",
+        "spk02",
+        "spk03",
+        "spk04",
+        "spk05",
+        "spk06",
+        "spk07",
+        "spk08",
+        "spk09",
+        "spk10",
+        "spk11",
+        "spk12",
+        "spk13",
+        "spk14",
+        "spk15",
+        "tat_den",
+        "tat_den_test_d30_0003",
+        "tat_den_test_d30_0007",
+        "tat_lien",
+        "unknown_test_d30_0005",
+        "unknown_test_d30_0009",
+        "unknown_test_d30_0012"
+      ]
+    },
+    {
+      "fold": 4,
+      "n_test": 217,
+      "accuracy": 0.880184331797235,
+      "macro_f1": 0.8690251694240047,
+      "per_group": {
+        "72pqlg41": [
+          1,
+          1
+        ],
+        "72pqmor4": [
+          1,
+          1
+        ],
+        "72pqnpj2": [
+          2,
+          2
+        ],
+        "72pqr634": [
+          1,
+          2
+        ],
+        "72u021s1": [
+          1,
+          1
+        ],
+        "72u1lvpn": [
+          2,
+          2
+        ],
+        "72u1ni3g": [
+          2,
+          2
+        ],
+        "72u1onkb": [
+          2,
+          2
+        ],
+        "72u1q30b": [
+          2,
+          2
+        ],
+        "72u2jp1p": [
+          1,
+          1
+        ],
+        "72u626or": [
+          5,
+          5
+        ],
+        "72u6club": [
+          0,
+          1
+        ],
+        "dat": [
+          3,
+          3
+        ],
+        "den_tat": [
+          1,
+          1
+        ],
+        "quang": [
+          2,
+          3
+        ],
+        "rat_phien": [
+          1,
+          1
+        ],
+        "spk00": [
+          4,
+          7
+        ],
+        "spk01": [
+          35,
+          42
+        ],
+        "spk02": [
+          34,
+          37
+        ],
+        "spk03": [
+          32,
+          33
+        ],
+        "spk04": [
+          6,
+          11
+        ],
+        "spk05": [
+          9,
+          10
+        ],
+        "spk06": [
+          1,
+          1
+        ],
+        "spk07": [
+          4,
+          4
+        ],
+        "spk08": [
+          3,
+          3
+        ],
+        "spk09": [
+          2,
+          2
+        ],
+        "spk10": [
+          5,
+          5
+        ],
+        "spk11": [
+          7,
+          10
+        ],
+        "spk12": [
+          5,
+          5
+        ],
+        "spk13": [
+          2,
+          2
+        ],
+        "spk14": [
+          1,
+          1
+        ],
+        "spk15": [
+          10,
+          10
+        ],
+        "tat_den_test_d30_0005": [
+          1,
+          1
+        ],
+        "tát_đệm2": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0004": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0011": [
+          1,
+          1
+        ]
+      },
+      "test_loss": 0.2953462302684784,
+      "epochs_run": 98,
+      "best_val_loss": 0.3018859028816223,
+      "test_groups": [
+        "72pqlg41",
+        "72pqmor4",
+        "72pqnpj2",
+        "72pqr634",
+        "72u021s1",
+        "72u1lvpn",
+        "72u1ni3g",
+        "72u1onkb",
+        "72u1q30b",
+        "72u2jp1p",
+        "72u626or",
+        "72u6club",
+        "dat",
+        "den_tat",
+        "quang",
+        "rat_phien",
+        "spk00",
+        "spk01",
+        "spk02",
+        "spk03",
+        "spk04",
+        "spk05",
+        "spk06",
+        "spk07",
+        "spk08",
+        "spk09",
+        "spk10",
+        "spk11",
+        "spk12",
+        "spk13",
+        "spk14",
+        "spk15",
+        "tat_den_test_d30_0005",
+        "tát_đệm2",
+        "unknown_test_d30_0004",
+        "unknown_test_d30_0011"
+      ]
+    },
+    {
+      "fold": 5,
+      "n_test": 216,
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8798482095762762,
+      "per_group": {
+        "72pqmor4": [
+          2,
+          3
+        ],
+        "72pqnpj2": [
+          4,
+          4
+        ],
+        "72pqr634": [
+          1,
+          2
+        ],
+        "72u1lvpn": [
+          1,
+          1
+        ],
+        "72u1ni3g": [
+          0,
+          1
+        ],
+        "72u1onkb": [
+          1,
+          1
+        ],
+        "72u1q30b": [
+          2,
+          2
+        ],
+        "72u1uap0": [
+          2,
+          3
+        ],
+        "72u2jp1p": [
+          3,
+          3
+        ],
+        "72u48q5f": [
+          1,
+          1
+        ],
+        "72u626or": [
+          2,
+          2
+        ],
+        "72u6club": [
+          5,
+          6
+        ],
+        "bat_den2": [
+          1,
+          1
+        ],
+        "bat_den_test_d30_0003": [
+          1,
+          1
+        ],
+        "dat": [
+          4,
+          4
+        ],
+        "quang": [
+          6,
+          6
+        ],
+        "spk00": [
+          8,
+          8
+        ],
+        "spk01": [
+          37,
+          48
+        ],
+        "spk02": [
+          16,
+          20
+        ],
+        "spk03": [
+          27,
+          31
+        ],
+        "spk04": [
+          10,
+          11
+        ],
+        "spk05": [
+          8,
+          8
+        ],
+        "spk06": [
+          2,
+          2
+        ],
+        "spk07": [
+          2,
+          2
+        ],
+        "spk08": [
+          2,
+          2
+        ],
+        "spk09": [
+          1,
+          1
+        ],
+        "spk10": [
+          2,
+          2
+        ],
+        "spk11": [
+          10,
+          12
+        ],
+        "spk12": [
+          2,
+          2
+        ],
+        "spk13": [
+          6,
+          6
+        ],
+        "spk14": [
+          4,
+          4
+        ],
+        "spk15": [
+          9,
+          9
+        ],
+        "tac_den": [
+          1,
+          1
+        ],
+        "tat_phen2": [
+          1,
+          1
+        ],
+        "tuoi": [
+          0,
+          1
+        ],
+        "tát_đệm": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0001": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0003": [
+          1,
+          1
+        ],
+        "unknown_test_d30_0007": [
+          1,
+          1
+        ]
+      },
+      "test_loss": 0.369353324174881,
+      "epochs_run": 90,
+      "best_val_loss": 0.44664883613586426,
+      "test_groups": [
+        "72pqmor4",
+        "72pqnpj2",
+        "72pqr634",
+        "72u1lvpn",
+        "72u1ni3g",
+        "72u1onkb",
+        "72u1q30b",
+        "72u1uap0",
+        "72u2jp1p",
+        "72u48q5f",
+        "72u626or",
+        "72u6club",
+        "bat_den2",
+        "bat_den_test_d30_0003",
+        "dat",
+        "quang",
+        "spk00",
+        "spk01",
+        "spk02",
+        "spk03",
+        "spk04",
+        "spk05",
+        "spk06",
+        "spk07",
+        "spk08",
+        "spk09",
+        "spk10",
+        "spk11",
+        "spk12",
+        "spk13",
+        "spk14",
+        "spk15",
+        "tac_den",
+        "tat_phen2",
+        "tuoi",
+        "tát_đệm",
+        "unknown_test_d30_0001",
+        "unknown_test_d30_0003",
+        "unknown_test_d30_0007"
+      ]
+    }
+  ],
+  "confusion_matrix": [
+    [
+      263,
+      7,
+      10,
+      0
+    ],
+    [
+      3,
+      242,
+      15,
+      3
+    ],
+    [
+      27,
+      32,
+      347,
+      15
+    ],
+    [
+      1,
+      1,
+      10,
+      108
+    ]
+  ]
+}

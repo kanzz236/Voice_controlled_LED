@@ -1,0 +1,161 @@
+{
+  "run_id": "20261123-154606",
+  "timestamp": "20261123-154606",
+  "kind": "group_cv",
+  "note": "v0 goc tren dataset_1s",
+  "model_version": "v0",
+  "split": "group_5fold",
+  "accuracy": 0.38123943436568536,
+  "accuracy_std": 0.12348071443884914,
+  "accuracy_pooled": 0.38392857142857145,
+  "macro_f1": 0.22159813743751405,
+  "test_loss": 1.2681337594985962,
+  "n_folds": 5,
+  "n_test": 224,
+  "epochs_run": 60.2,
+  "seed": 2026,
+  "epochs_max": 150,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "class_counts": {
+    "BAT_DEN": 52,
+    "Noise": 40,
+    "TAT_DEN": 50,
+    "unknown": 82
+  },
+  "dataset_fingerprint": "16ef1adac90e",
+  "script_hashes": {
+    "evaluate.py": "9d8210e0e783",
+    "model.py": "24826914d361",
+    "preprocessing.py": "01ce98789552",
+    "split_dataset.py": "ae00a770f0b8",
+    "train.py": "7cad8fbdbd7d"
+  },
+  "env": {
+    "python": "3.12.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.1",
+    "librosa": "1.0.0",
+    "soundfile": "0.14.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_test": 49,
+      "accuracy": 0.46938775510204084,
+      "macro_f1": 0.35719351570415403,
+      "test_loss": 1.032031774520874,
+      "epochs_run": 150,
+      "best_val_loss": 1.0785541534423828,
+      "test_groups": [
+        "72pqmor4",
+        "72rbrqsv",
+        "72rc5q4o",
+        "72u1h5qs",
+        "72u1ni3g",
+        "72u1q30b",
+        "72u1r9ud"
+      ]
+    },
+    {
+      "fold": 2,
+      "n_test": 45,
+      "accuracy": 0.15555555555555556,
+      "macro_f1": 0.0673076923076923,
+      "test_loss": 1.387956142425537,
+      "epochs_run": 25,
+      "best_val_loss": 1.3584070205688477,
+      "test_groups": [
+        "72pqnpj2",
+        "72rc4d67",
+        "72rc8o5q",
+        "72u1ekfm",
+        "72u1lvpn",
+        "72u626or",
+        "tuoi"
+      ]
+    },
+    {
+      "fold": 3,
+      "n_test": 47,
+      "accuracy": 0.5106382978723404,
+      "macro_f1": 0.315284178187404,
+      "test_loss": 1.3831480741500854,
+      "epochs_run": 24,
+      "best_val_loss": 1.378739356994629,
+      "test_groups": [
+        "72pqr634",
+        "72rbvf8o",
+        "72u1c0m5",
+        "72u1dgrs",
+        "72u1i4aa",
+        "72u45qqa",
+        "72u6club"
+      ]
+    },
+    {
+      "fold": 4,
+      "n_test": 42,
+      "accuracy": 0.40476190476190477,
+      "macro_f1": 0.23427672955974843,
+      "test_loss": 1.150077223777771,
+      "epochs_run": 78,
+      "best_val_loss": 1.2300273180007935,
+      "test_groups": [
+        "72pqlg41",
+        "72u1crnf",
+        "72u1onkb",
+        "72u2jp1p",
+        "quang"
+      ]
+    },
+    {
+      "fold": 5,
+      "n_test": 41,
+      "accuracy": 0.36585365853658536,
+      "macro_f1": 0.13392857142857142,
+      "test_loss": 1.3874555826187134,
+      "epochs_run": 24,
+      "best_val_loss": 1.3730257749557495,
+      "test_groups": [
+        "72rc2nja",
+        "72u021s1",
+        "72u1uap0",
+        "72u48171",
+        "72u48q5f",
+        "dat"
+      ]
+    }
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      11,
+      32,
+      9
+    ],
+    [
+      1,
+      9,
+      33,
+      7
+    ],
+    [
+      0,
+      17,
+      63,
+      2
+    ],
+    [
+      0,
+      21,
+      5,
+      14
+    ]
+  ]
+}

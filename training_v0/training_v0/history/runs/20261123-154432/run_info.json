@@ -1,0 +1,87 @@
+{
+  "run_id": "20261123-154432",
+  "timestamp": "20261123-154432",
+  "kind": "pipeline_v0",
+  "note": "v0 goc tren dataset_1s",
+  "model_version": "v0",
+  "split": "random_clip",
+  "accuracy": 0.8235294117647058,
+  "macro_f1": 0.793010752688172,
+  "test_loss": 0.8088230363656365,
+  "n_train": 156,
+  "n_val": 34,
+  "n_test": 34,
+  "epochs_run": 150,
+  "best_epoch": 150,
+  "best_val_loss": 0.8508862257003784,
+  "best_val_acc": 0.6470588445663452,
+  "class_counts": {
+    "BAT_DEN": 52,
+    "Noise": 40,
+    "TAT_DEN": 50,
+    "unknown": 82
+  },
+  "dataset_fingerprint": "16ef1adac90e",
+  "script_hashes": {
+    "evaluate.py": "9d8210e0e783",
+    "model.py": "24826914d361",
+    "preprocessing.py": "01ce98789552",
+    "split_dataset.py": "ae00a770f0b8",
+    "train.py": "7cad8fbdbd7d"
+  },
+  "env": {
+    "python": "3.12.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.1",
+    "librosa": "1.0.0",
+    "soundfile": "0.14.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "seed": 2026,
+  "epochs_max": 150,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "per_class": {
+    "BAT_DEN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "TAT_DEN": {
+      "precision": 0.8,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.6666666666666666,
+      "support": 7.0
+    },
+    "unknown": {
+      "precision": 0.7222222222222222,
+      "recall": 1.0,
+      "f1-score": 0.8387096774193549,
+      "support": 13.0
+    },
+    "Noise": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 6.0
+    },
+    "accuracy": 0.8235294117647058,
+    "macro avg": {
+      "precision": 0.8805555555555555,
+      "recall": 0.7678571428571428,
+      "f1-score": 0.793010752688172,
+      "support": 34.0
+    },
+    "weighted avg": {
+      "precision": 0.8526143790849674,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.8108791903858318,
+      "support": 34.0
+    }
+  }
+}
