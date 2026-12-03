@@ -1,85 +1,161 @@
-# Bộ chạy lại huấn luyện (training_v0) và lưu lịch sử
+# Training v2 – Waveform Data Augmentation
 
-Dùng đúng **code v0 và dataset_1s trong `training_v0.zip` của bạn** (5 file trong `src/` giống hệt bản gốc, mình không sửa), thêm:
-- cách đặt thư mục để chạy được, và các câu lệnh chạy;
-- `tools/log_history.py`: **file lưu lịch sử train** (một dòng mỗi lần chạy + bản sao kết quả);
-- `tools/group_eval.py`: tính accuracy **không rò rỉ** (chia theo nhóm), vì cách chia ngẫu nhiên của v0 thường cho số cao hơn thực tế;
-- `tools/check_env.py`: kiểm tra thư viện và dữ liệu trước khi chạy.
+## 1. Tổng quan
 
-## 1. Đặt file
-Giải nén bộ này **đè lên thư mục `training_v0` của bạn** (chỗ đang có `dataset_1s\` và `src\`). Kết quả:
-```
-training_v0\
-  dataset_1s\            (của bạn, không kèm trong bộ này)
-  src\                   model.py preprocessing.py split_dataset.py train.py evaluate.py  (v0 gốc)
-  tools\                 check_env.py log_history.py group_eval.py history_utils.py
-  history\               (sẽ chứa lịch sử train)
-  run_v0.bat  requirements.txt  README.md
-  training\              (tự tạo khi chạy: processed\ models\ logs\ evaluation\)
-```
-**Kiểm tra nhanh đã đúng chỗ chưa:** chạy `dir` trong thư mục đó, phải thấy cả `README.md`, `requirements.txt`, `run_v0.bat`, `src`, `tools` và `dataset_1s`. Nếu thấy thêm một thư mục `training_v0` lồng bên trong thì `cd training_v0` vào tiếp (và nhớ chép `dataset_1s` vào cùng chỗ).
+Training v2 được phát triển từ training v1, giữ nguyên kiến trúc DS-CNN v0.1 và bổ sung Waveform Data Augmentation nhằm cải thiện khả năng nhận diện câu lệnh trên người nói mới, hướng tới triển khai trên nRF52840.
 
-Lý do cần bố cục này: `split_dataset.py` và `train.py` v0 dùng đường dẫn `training/...` tính từ thư mục đang đứng, còn `evaluate.py` đòi nằm ở `<gốc>\training\src\`. Vì vậy **luôn chạy lệnh từ thư mục `training_v0`**, và `run_v0.bat` tự chép `evaluate.py` vào `training\src\`.
+**Cấu hình:**
 
-## 2. Cài thư viện (một lần)
-```
-cd C:\đường\dẫn\tới\training_v0
+- Audio: 16 kHz, mono, 1 giây.
+- Input: MFCC (63 × 13) + CMN.
+- Model: DS-CNN v0.1.
+- Output: BAT_DEN, TAT_DEN, unknown, Noise.
+- Augmentation được lựa chọn: x5.
+
+## 2. Kiến trúc model
+
+| Layer | Output shape |
+|---|---|
+| Input | 63 × 13 × 1 |
+| Conv2D + BN + ReLU6 | 32 × 7 × 24 |
+| DS-CNN Block 1 | 32 × 7 × 32 |
+| DS-CNN Block 2 | 16 × 4 × 48 |
+| DS-CNN Block 3 | 8 × 4 × 64 |
+| DS-CNN Block 4 | 8 × 4 × 64 |
+| Global Average Pooling | 64 |
+| Dropout (0.3) | 64 |
+| Dense + Softmax | 4 |
+
+Mỗi DS-CNN Block gồm Depthwise Convolution 3 × 3 và Pointwise Convolution 1 × 1, kết hợp Batch Normalization và ReLU6.
+
+## 3. Dataset và Augmentation
+
+Các kỹ thuật augmentation được áp dụng trực tiếp trên tín hiệu âm thanh:
+
+- Speed perturbation: 0.88–1.12.
+- Pitch shifting: ±2 semitone.
+- Tempo perturbation: 0.9–1.12.
+- Time shifting: ±200 ms.
+- Equalization.
+- Reverberation: RT60 từ 0.15–0.6 s.
+- Background noise: SNR từ 5–25 dB.
+
+| Class | Original | Augmented (x5) | Total |
+|---|---:|---:|---:|
+| BAT_DEN | 280 | 1.400 | 1.680 |
+| TAT_DEN | 263 | 1.315 | 1.578 |
+| unknown | 421 | 2.105 | 2.526 |
+| Noise | 120 | 0 | 120 |
+| **Total** | **1.084** | **4.820** | **5.904** |
+
+Lớp Noise không được augmentation. Các mẫu sinh thêm chỉ được sử dụng trong tập train theo thiết kế phân chia dữ liệu; validation và test sử dụng mẫu gốc.
+
+## 4. Kết quả thực nghiệm
+
+### Group 5-fold Cross Validation
+
+Đánh giá khả năng tổng quát hóa trên các nhóm chưa xuất hiện trong tập train.
+
+| Augmentation | Dataset | Accuracy | Std | Macro F1 |
+|---|---:|---:|---:|---:|
+| x0 (training v1) | 1.084 | 63.60% | 6.25% | 64.02% |
+| x2 | 3.012 | 66.23% | 6.79% | 66.11% |
+| **x5** | **5.904** | **71.42%** | **7.87%** | **70.37%** |
+| x6 | 6.868 | 66.37% | 6.62% | 65.41% |
+| x10 | 10.724 | 68.91% | 7.45% | 68.28% |
+
+### Random 5-fold Cross Validation
+
+| Augmentation | Accuracy | Macro F1 |
+|---|---:|---:|
+| x0 (training v1) | 88.56% | 88.69% |
+| x2 | 87.45% | 86.72% |
+| x5 | 84.50% | 84.04% |
+
+### Confusion Matrix – Group CV x5
+
+| Actual / Predicted | BAT_DEN | TAT_DEN | unknown | Noise |
+|---|---:|---:|---:|---:|
+| BAT_DEN | **222** | 16 | 42 | 0 |
+| TAT_DEN | 32 | **177** | 51 | 3 |
+| unknown | 62 | 54 | **286** | 19 |
+| Noise | 7 | 2 | 27 | **84** |
+
+### Recall – Group CV
+
+| Class | Training v1 | Training v2 (x5) |
+|---|---:|---:|
+| BAT_DEN | 72.9% | 79.3% |
+| TAT_DEN | 55.1% | 67.3% |
+| unknown | 57.0% | 67.9% |
+| Noise | 83.3% | 70.0% |
+
+## 5. Final Model
+
+| Metric | Result |
+|---|---:|
+| Dataset | 5.904 |
+| Training samples | 5.310 |
+| Validation samples | 109 |
+| Group Accuracy | 71.42% |
+| Group Macro F1 | 70.37% |
+| Random Accuracy | 84.50% |
+| Final Validation Accuracy | 87.16% |
+
+Model được lưu tại `training/models_full/v01_cmn/`.
+
+Final Validation Accuracy không đại diện cho độ chính xác trên người nói mới.
+
+## 6. Hướng dẫn huấn luyện
+
+### Cài đặt thư viện
+
+```powershell
 python -m pip install -r requirements.txt
-python tools\check_env.py
 ```
 
-## 3. Chạy
-**Cách nhanh (một lệnh).** Trong PowerShell phải có `.\` ở đầu (PowerShell không chạy file ở thư mục hiện tại nếu thiếu):
-```
-.\run_v0.bat "v0 goc tren dataset_1s"
-```
-(Trong Command Prompt thì gõ `run_v0.bat "v0 goc tren dataset_1s"`.)
-**Hoặc từng bước (PowerShell):**
-```
-python src\preprocessing.py --data_dir dataset_1s --output_dir training\processed
-python src\split_dataset.py
-python src\train.py
-mkdir training\src -Force; copy src\evaluate.py training\src\evaluate.py -Force
-python training\src\evaluate.py
-python tools\log_history.py --note "v0 goc, chia ngau nhien theo clip"
-python tools\group_eval.py --note "v0 goc, chia theo nhom"
-```
-Chỉ xem cách chia nhóm (nhanh, không cần TensorFlow): `python tools\group_eval.py --dry-run`
+### Waveform Augmentation x5
 
-**So sánh thêm (đều chia theo nhóm, đều được ghi vào lịch sử):**
+```powershell
+python .\src\augment_waveform.py --data_dir .\dataset_1s --all-speakers --n 5
 ```
-python tools\group_eval.py --profile v2 --note "model cai tien + augmentation"
-python tools\group_eval.py --profile v0 --cmn --note "v0 + tru trung binh MFCC moi clip"
-python tools\group_eval.py --profile v2 --cmn --note "v2 + cmn"
+
+### Trích xuất MFCC
+
+```powershell
+python .\src\preprocessing.py --data_dir .\dataset_1s --output_dir .\training\processed
 ```
-- `--profile v2`: model DS-CNN cải tiến (`tools\model_v2.py`) + augmentation + class_weight + early stopping theo val_accuracy.
-- `--cmn`: trừ trung bình theo thời gian của từng hệ số MFCC trong mỗi clip.
-Cột `model_version` và `features` trong lịch sử cho biết lần chạy dùng tổ hợp nào.
-Báo cáo của mỗi lần chạy có thêm mục **độ chính xác theo từng nhóm** (từng người/phiên thu), để thấy nhóm nào làm kéo điểm xuống.
 
-**Chạy trên dataset khác (ví dụ dataset mới `spk01`–`spk15`) mà không ghi đè dữ liệu cũ:**
+### Group 5-fold CV
+
+```powershell
+python .\tools\group_eval.py --profile v01 --cmn
 ```
-python src\preprocessing.py --data_dir "<thư mục dataset_1s mới>" --output_dir training\processed_new
-python tools\group_eval.py --data_dir "<thư mục dataset_1s mới>" --npz training\processed_new\mfcc_dataset.npz --profile v2 --cmn --note "dataset moi"
+
+### Random 5-fold CV
+
+```powershell
+python .\tools\train_full.py --profile v01 --cmn
 ```
-`--data_dir` và `--npz` phải cùng một dataset (data_dir dùng để lấy dấu vân tay dataset ghi vào lịch sử).
-Đổi `--seed 11` (hoặc 22, 33) để kiểm tra độ ổn định: seed đổi cả cách chia fold lẫn khởi tạo model.
 
-## 4. Accuracy ra ở đâu
-| Nơi | Số liệu | Ý nghĩa |
-|---|---|---|
-| Cuối `evaluate.py` | `Test accuracy` | Chia ngẫu nhiên theo clip, tập test nhỏ (~34 clip) nên dao động nhiều và có thể lạc quan |
-| Cuối `group_eval.py` | Accuracy trung bình 5 fold ± độ lệch chuẩn | Mỗi nhóm (người/phiên thu) chỉ ở một phía, đáng tin hơn |
-| `history\training_history.csv` | Mọi lần chạy | So sánh theo thời gian |
+### Train final model
 
-## 5. File lịch sử `history\training_history.csv`
-Mỗi lần chạy `log_history.py` hoặc `group_eval.py` thêm một dòng, gồm: mã lần chạy (`run_id`), ghi chú (`note`), loại (`kind`: `pipeline_v0` hoặc `group_cv`), cách chia (`split`), `accuracy`, `macro_f1`, `test_loss`, số clip mỗi tập, số epoch đã chạy và epoch tốt nhất, `seed`, `epochs_max`, `batch_size`, `learning_rate`, số clip mỗi lớp, **dấu vân tay dataset** (`dataset_fingerprint`), **mã băm từng file code** (`script_hashes`, để biết lần chạy đó dùng phiên bản code nào), phiên bản thư viện (`env`) và thư mục bản sao kết quả (`artifacts`).
-Bản sao (`history\runs\<run_id>\`) gồm báo cáo, `test_predictions.csv`, ảnh đường cong và ma trận nhầm lẫn, log từng epoch, `best_model.keras`, `normalization.npz`, `run_info.json`.
-Để so sánh hai lần chạy: nếu `dataset_fingerprint` và `script_hashes` giống nhau mà `seed` khác nhau thì chênh lệch đến từ seed.
+```powershell
+python .\tools\train_full.py --profile v01 --cmn --folds 0 --final
+```
 
-## 6. Những điều cần biết
-- Dataset trong zip này là bản cũ (224 clip: BAT_DEN 52, TAT_DEN 50, unknown 82, Noise 40), tên file có mã phiên thu (`BAT_DEN.72rc4d67 (1).wav`) hoặc tên người (`Quang (3).wav`). `group_eval.py` suy ra **32 nhóm** từ tên file; mã phiên thu dùng chung giữa các lớp nên một nhóm có thể có clip ở nhiều lớp.
-- **Mã nhóm gần như trùng với nhãn lớp trong dataset cũ này:** 29/32 nhóm chỉ có một lớp, và nếu chỉ biết mã nhóm rồi đoán lớp chiếm đa số của nhóm thì đúng 204/224 clip (91%). Nghĩa là khi chia ngẫu nhiên, model có thể "nhận ra phiên thu" thay vì nghe nội dung lệnh, nên accuracy cao; chia theo nhóm thì mất đường tắt đó. Muốn đánh giá đáng tin cần dữ liệu mà **mỗi người/phiên thu nói đủ cả 4 lớp**.
-- Với dataset này, một số lớp chỉ có vài nhóm (Noise: 5 nhóm), nên mỗi fold test rất nhỏ và nhiễu.
-- `train.py` v0 có `SEED = 2026` cố định. Muốn chạy seed khác, sửa dòng đó; mã băm mới sẽ được ghi vào lịch sử.
-- **Chưa được thử trên TensorFlow/librosa thật**: mình chỉ kiểm tra cú pháp, chạy `split_dataset.py` v0 gốc, `--dry-run`, và toàn bộ phần ghi lịch sử/báo cáo bằng dữ liệu và kết quả giả. Phần huấn luyện thật (model, `fit`) chưa chạy ở phía mình.
+Lịch sử và báo cáo thực nghiệm được lưu trong `history/`.
+
+## 7. Kết luận
+
+Augmentation x5 được lựa chọn vì đạt Group Accuracy và Macro F1 cao nhất trong các cấu hình đã thử.
+
+So với training v1:
+
+- Group Accuracy: 63.60% → 71.42% (+7.82 pp).
+- Group Macro F1: 64.02% → 70.37% (+6.35 pp).
+- Khoảng cách Random CV và Group CV: 24.96 → 13.08 pp.
+
+Training v2 cải thiện khả năng tổng quát hóa theo Group CV mà không thay đổi kiến trúc model.
+
+Hạn chế hiện tại là sự mất cân bằng lớp Noise, tỷ lệ nhận nhầm câu lệnh và nguồn noise augmentation chưa được xác minh hoàn toàn về data leakage. Cần kiểm thử độc lập trên người nói mới và thiết bị nRF52840.
