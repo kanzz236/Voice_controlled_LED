@@ -13,3 +13,14 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+
+# Generated training artifacts
+**/training/evaluation/
+**/training/logs/
+**/training/models/
+**/training/processed/
+**/aug_wave/
+__pycache__/
+*.pyc
+.venv/
+venv/

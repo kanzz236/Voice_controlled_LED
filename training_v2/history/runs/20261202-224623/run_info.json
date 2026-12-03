@@ -1,0 +1,48 @@
+{
+  "model_version": "v01",
+  "features": "cmn",
+  "seed": 2026,
+  "epochs_max": 150,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "class_counts": {
+    "aug_wave": 1928,
+    "BAT_DEN": 280,
+    "Noise": 120,
+    "TAT_DEN": 263,
+    "unknown": 421
+  },
+  "dataset_fingerprint": "227fa5c46325",
+  "script_hashes": {
+    "augment_waveform.py": "258b3633e390",
+    "evaluate.py": "9d8210e0e783",
+    "model.py": "24826914d361",
+    "preprocessing.py": "01ce98789552",
+    "split_dataset.py": "ae00a770f0b8",
+    "train.py": "7cad8fbdbd7d",
+    "train_full.py": "cf4b254820ef"
+  },
+  "env": {
+    "python": "3.12.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.1",
+    "librosa": "1.0.0",
+    "soundfile": "0.14.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "run_id": "20261202-224623",
+  "timestamp": "20261202-224623",
+  "kind": "final_all_data",
+  "note": "training_v2 - waveform augment x2 final",
+  "split": "all_data_val10",
+  "n_train": 2709,
+  "n_val": 109,
+  "epochs_run": 77,
+  "best_val_loss": 0.43134650588035583,
+  "best_val_acc": 0.8807339449541285,
+  "ghi_chu": "val chung nguoi voi train: KHONG phai accuracy cho nguoi la"
+}

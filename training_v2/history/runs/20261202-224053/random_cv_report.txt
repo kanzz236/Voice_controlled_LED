@@ -1,0 +1,114 @@
+KET QUA DANH GIA THEO NHOM (khong ro ri)
+
+Fold 1: train 2044 (BAT=570 TAT=534 unk=858 Noi=82) | val 131 (BAT=34 TAT=32 unk=51 Noi=14) | test 217 (BAT=56 TAT=53 unk=84 Noi=24)
+        nhom test: 72pqlg41, 72pqmor4, 72pqnpj2, 72u021s1, 72u1ni3g, 72u1onkb, 72u1q30b, 72u1uap0, 72u48171, 72u48q5f, 72u626or, 72u6club, bat_den_test_d30_0004, dat, den_tat2, quang, spk00, spk01, spk02, spk03, spk04, spk05, spk06, spk07, spk08, spk09, spk10, spk11, spk12, spk13, spk14, spk15, tac_den2, tac_dien, tap_den, tat_dem, tat_den_test_d30_0002, tat_den_test_d30_0004, tat_lien2, tat_phen, tuoi
+Fold 2: train 2044 (BAT=570 TAT=534 unk=858 Noi=82) | val 131 (BAT=34 TAT=32 unk=51 Noi=14) | test 217 (BAT=56 TAT=53 unk=84 Noi=24)
+        nhom test: 72pqlg41, 72pqmor4, 72pqr634, 72u021s1, 72u1crnf, 72u1lvpn, 72u1ni3g, 72u1onkb, 72u1q30b, 72u1r9ud, 72u1uap0, 72u2jp1p, 72u48171, 72u626or, 72u6club, bat_den, dat, quang, spk00, spk01, spk02, spk03, spk04, spk05, spk06, spk07, spk08, spk09, spk10, spk11, spk12, spk13, spk14, spk15, tat_den_test_d30_0001, tat_dien, tuoi, unknown_test_d30_0002, unknown_test_d30_0006, unknown_test_d30_0008, unknown_test_d30_0010, unknown_test_d30_0013
+Fold 3: train 2044 (BAT=570 TAT=534 unk=858 Noi=82) | val 131 (BAT=34 TAT=32 unk=51 Noi=14) | test 217 (BAT=56 TAT=53 unk=84 Noi=24)
+        nhom test: 72pqmor4, 72pqnpj2, 72pqr634, 72u021s1, 72u1crnf, 72u1dgrs, 72u1ni3g, 72u1uap0, 72u2jp1p, 72u48q5f, 72u626or, 72u6club, bat_den_test_d30_0001, dat, quang, rat_phien2, spk00, spk01, spk02, spk03, spk04, spk05, spk06, spk07, spk08, spk09, spk10, spk11, spk12, spk13, spk14, spk15, tat_den, tat_den_test_d30_0003, tat_den_test_d30_0007, tat_lien, unknown_test_d30_0005, unknown_test_d30_0009, unknown_test_d30_0012
+Fold 4: train 2044 (BAT=570 TAT=537 unk=855 Noi=82) | val 131 (BAT=34 TAT=32 unk=51 Noi=14) | test 217 (BAT=56 TAT=52 unk=85 Noi=24)
+        nhom test: 72pqlg41, 72pqmor4, 72pqnpj2, 72pqr634, 72u021s1, 72u1lvpn, 72u1ni3g, 72u1onkb, 72u1q30b, 72u2jp1p, 72u626or, 72u6club, dat, den_tat, quang, rat_phien, spk00, spk01, spk02, spk03, spk04, spk05, spk06, spk07, spk08, spk09, spk10, spk11, spk12, spk13, spk14, spk15, tat_den_test_d30_0005, tát_đệm2, unknown_test_d30_0004, unknown_test_d30_0011
+Fold 5: train 2047 (BAT=570 TAT=537 unk=858 Noi=82) | val 131 (BAT=34 TAT=32 unk=51 Noi=14) | test 216 (BAT=56 TAT=52 unk=84 Noi=24)
+        nhom test: 72pqmor4, 72pqnpj2, 72pqr634, 72u1lvpn, 72u1ni3g, 72u1onkb, 72u1q30b, 72u1uap0, 72u2jp1p, 72u48q5f, 72u626or, 72u6club, bat_den2, bat_den_test_d30_0003, dat, quang, spk00, spk01, spk02, spk03, spk04, spk05, spk06, spk07, spk08, spk09, spk10, spk11, spk12, spk13, spk14, spk15, tac_den, tat_phen2, tuoi, tát_đệm, unknown_test_d30_0001, unknown_test_d30_0003, unknown_test_d30_0007
+
+Fold 1: accuracy=0.8848 macro_f1=0.8631 (test 217 clip, nhom ['72pqlg41', '72pqmor4', '72pqnpj2', '72u021s1', '72u1ni3g', '72u1onkb', '72u1q30b', '72u1uap0', '72u48171', '72u48q5f', '72u626or', '72u6club', 'bat_den_test_d30_0004', 'dat', 'den_tat2', 'quang', 'spk00', 'spk01', 'spk02', 'spk03', 'spk04', 'spk05', 'spk06', 'spk07', 'spk08', 'spk09', 'spk10', 'spk11', 'spk12', 'spk13', 'spk14', 'spk15', 'tac_den2', 'tac_dien', 'tap_den', 'tat_dem', 'tat_den_test_d30_0002', 'tat_den_test_d30_0004', 'tat_lien2', 'tat_phen', 'tuoi'])
+Fold 2: accuracy=0.8618 macro_f1=0.8577 (test 217 clip, nhom ['72pqlg41', '72pqmor4', '72pqr634', '72u021s1', '72u1crnf', '72u1lvpn', '72u1ni3g', '72u1onkb', '72u1q30b', '72u1r9ud', '72u1uap0', '72u2jp1p', '72u48171', '72u626or', '72u6club', 'bat_den', 'dat', 'quang', 'spk00', 'spk01', 'spk02', 'spk03', 'spk04', 'spk05', 'spk06', 'spk07', 'spk08', 'spk09', 'spk10', 'spk11', 'spk12', 'spk13', 'spk14', 'spk15', 'tat_den_test_d30_0001', 'tat_dien', 'tuoi', 'unknown_test_d30_0002', 'unknown_test_d30_0006', 'unknown_test_d30_0008', 'unknown_test_d30_0010', 'unknown_test_d30_0013'])
+Fold 3: accuracy=0.8940 macro_f1=0.8804 (test 217 clip, nhom ['72pqmor4', '72pqnpj2', '72pqr634', '72u021s1', '72u1crnf', '72u1dgrs', '72u1ni3g', '72u1uap0', '72u2jp1p', '72u48q5f', '72u626or', '72u6club', 'bat_den_test_d30_0001', 'dat', 'quang', 'rat_phien2', 'spk00', 'spk01', 'spk02', 'spk03', 'spk04', 'spk05', 'spk06', 'spk07', 'spk08', 'spk09', 'spk10', 'spk11', 'spk12', 'spk13', 'spk14', 'spk15', 'tat_den', 'tat_den_test_d30_0003', 'tat_den_test_d30_0007', 'tat_lien', 'unknown_test_d30_0005', 'unknown_test_d30_0009', 'unknown_test_d30_0012'])
+Fold 4: accuracy=0.8802 macro_f1=0.8765 (test 217 clip, nhom ['72pqlg41', '72pqmor4', '72pqnpj2', '72pqr634', '72u021s1', '72u1lvpn', '72u1ni3g', '72u1onkb', '72u1q30b', '72u2jp1p', '72u626or', '72u6club', 'dat', 'den_tat', 'quang', 'rat_phien', 'spk00', 'spk01', 'spk02', 'spk03', 'spk04', 'spk05', 'spk06', 'spk07', 'spk08', 'spk09', 'spk10', 'spk11', 'spk12', 'spk13', 'spk14', 'spk15', 'tat_den_test_d30_0005', 'tát_đệm2', 'unknown_test_d30_0004', 'unknown_test_d30_0011'])
+Fold 5: accuracy=0.8519 macro_f1=0.8582 (test 216 clip, nhom ['72pqmor4', '72pqnpj2', '72pqr634', '72u1lvpn', '72u1ni3g', '72u1onkb', '72u1q30b', '72u1uap0', '72u2jp1p', '72u48q5f', '72u626or', '72u6club', 'bat_den2', 'bat_den_test_d30_0003', 'dat', 'quang', 'spk00', 'spk01', 'spk02', 'spk03', 'spk04', 'spk05', 'spk06', 'spk07', 'spk08', 'spk09', 'spk10', 'spk11', 'spk12', 'spk13', 'spk14', 'spk15', 'tac_den', 'tat_phen2', 'tuoi', 'tát_đệm', 'unknown_test_d30_0001', 'unknown_test_d30_0003', 'unknown_test_d30_0007'])
+
+Accuracy trung binh 5 fold: 0.8745 +- 0.0155 (thap nhat 0.8519, cao nhat 0.8940)
+Accuracy gop tat ca fold: 0.8745 | macro F1 trung binh: 0.8672
+
+Confusion matrix cong don (hang = that, cot = du doan):
+             BAT_DEN   TAT_DEN   unknown     Noise
+BAT_DEN          266         3        11         0
+TAT_DEN            6       235        19         3
+unknown           27        29       354        11
+Noise              3         6        18        93
+
+Do chinh xac theo tung nhom (moi nhom nam o dung mot fold test), thap -> cao:
+  72u021s1       0/4   =   0.0%
+  tuoi           0/3   =   0.0%
+  unknown_test_d30_0005   0/1   =   0.0%
+  unknown_test_d30_0004   0/1   =   0.0%
+  unknown_test_d30_0011   0/1   =   0.0%
+  72pqr634       2/7   =  28.6%
+  72u1crnf       1/2   =  50.0%
+  spk11         35/49  =  71.4%
+  72pqlg41       3/4   =  75.0%
+  spk04         41/54  =  75.9%
+  72u1uap0       7/9   =  77.8%
+  72pqnpj2       8/10  =  80.0%
+  72u48q5f       4/5   =  80.0%
+  spk00         32/40  =  80.0%
+  spk01        180/218 =  82.6%
+  spk05         40/47  =  85.1%
+  72u1ni3g       7/8   =  87.5%
+  spk15         43/49  =  87.8%
+  dat           15/17  =  88.2%
+  spk02        113/126 =  89.7%
+  72pqmor4      13/14  =  92.9%
+  72u6club      15/16  =  93.8%
+  spk06         15/16  =  93.8%
+  spk10         19/20  =  95.0%
+  quang         21/22  =  95.5%
+  spk03        137/143 =  95.8%
+  spk12         31/32  =  96.9%
+  72u1onkb       6/6   = 100.0%
+  72u1q30b       6/6   = 100.0%
+  72u48171       2/2   = 100.0%
+  72u626or      13/13  = 100.0%
+  bat_den_test_d30_0004   1/1   = 100.0%
+  den_tat2       1/1   = 100.0%
+  spk07         15/15  = 100.0%
+  spk08         16/16  = 100.0%
+  spk09         17/17  = 100.0%
+  spk13         20/20  = 100.0%
+  spk14         18/18  = 100.0%
+  tac_den2       1/1   = 100.0%
+  tac_dien       1/1   = 100.0%
+  tap_den        1/1   = 100.0%
+  tat_dem        1/1   = 100.0%
+  tat_den_test_d30_0002   1/1   = 100.0%
+  tat_den_test_d30_0004   1/1   = 100.0%
+  tat_lien2      1/1   = 100.0%
+  tat_phen       1/1   = 100.0%
+  72u1lvpn       4/4   = 100.0%
+  72u1r9ud       1/1   = 100.0%
+  72u2jp1p       8/8   = 100.0%
+  bat_den        1/1   = 100.0%
+  tat_den_test_d30_0001   1/1   = 100.0%
+  tat_dien       1/1   = 100.0%
+  unknown_test_d30_0002   1/1   = 100.0%
+  unknown_test_d30_0006   1/1   = 100.0%
+  unknown_test_d30_0008   1/1   = 100.0%
+  unknown_test_d30_0010   1/1   = 100.0%
+  unknown_test_d30_0013   1/1   = 100.0%
+  72u1dgrs       2/2   = 100.0%
+  bat_den_test_d30_0001   1/1   = 100.0%
+  rat_phien2     1/1   = 100.0%
+  tat_den        1/1   = 100.0%
+  tat_den_test_d30_0003   1/1   = 100.0%
+  tat_den_test_d30_0007   1/1   = 100.0%
+  tat_lien       1/1   = 100.0%
+  unknown_test_d30_0009   1/1   = 100.0%
+  unknown_test_d30_0012   1/1   = 100.0%
+  den_tat        1/1   = 100.0%
+  rat_phien      1/1   = 100.0%
+  tat_den_test_d30_0005   1/1   = 100.0%
+  tát_đệm2       1/1   = 100.0%
+  bat_den2       1/1   = 100.0%
+  bat_den_test_d30_0003   1/1   = 100.0%
+  tac_den        1/1   = 100.0%
+  tat_phen2      1/1   = 100.0%
+  tát_đệm        1/1   = 100.0%
+  unknown_test_d30_0001   1/1   = 100.0%
+  unknown_test_d30_0003   1/1   = 100.0%
+  unknown_test_d30_0007   1/1   = 100.0%
+
+Recall / precision tung lop:
+  BAT_DEN  recall=0.950  precision=0.881  (n=280)
+  TAT_DEN  recall=0.894  precision=0.861  (n=263)
+  unknown  recall=0.841  precision=0.881  (n=421)
+  Noise    recall=0.775  precision=0.869  (n=120)
