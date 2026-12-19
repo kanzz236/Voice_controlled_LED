@@ -1,0 +1,42 @@
+
+/* INMP441:
+ * SCK -> P0.17
+ * WS  -> P0.20
+ * SD  -> P0.22
+ * L/R -> GND
+ * GND -> GND
+ * VDD -> 3V3
+ *
+ * LED -> P0.24
+ */
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+&pinctrl {
+    i2s0_default: i2s0_default {
+        group1 {
+            psels = <NRF_PSEL(I2S_SCK_M, 0, 17)>,
+                    <NRF_PSEL(I2S_LRCK_M, 0, 20)>,
+                    <NRF_PSEL(I2S_SDIN, 0, 22)>;
+        };
+    };
+};
+
+&i2s0 {
+    status = "okay";
+    pinctrl-0 = <&i2s0_default>;
+    pinctrl-names = "default";
+};
+
+/ {
+    kws_leds {
+        compatible = "gpio-leds";
+
+        kws_led: kws_led {
+            gpios = <&gpio0 24 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    aliases {
+        kws-led = &kws_led;
+    };
+};
