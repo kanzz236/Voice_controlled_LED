@@ -1,0 +1,8 @@
+﻿version,configuration,n_clips,group_accuracy,macro_f1
+V3,MFCC13 x10,3478,0.7688,0.7581
+V4,Augmentation x5,3478,0.7452,0.7331
+V5,MFCC20 hop160,3478,0.7372,0.7200
+V6,MFCC20 x5 Local,1859,0.7438,0.5932
+V6,MFCC20 x5 Colab,1859,0.8760,0.6496
+V7,Balanced x7,1859,0.8720,0.6386
+V7,Balanced x10,1859,0.8485,0.6058
