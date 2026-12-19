@@ -1,0 +1,8 @@
+# Không ghim phiên bản; phiên bản thực tế được ghi vào history\training_history.csv (cột env).
+numpy
+scikit-learn>=1.1      # cần StratifiedGroupKFold
+pandas
+matplotlib
+librosa
+soundfile
+tensorflow

@@ -24,3 +24,28 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Generated data and build outputs
+dataset*/
+__pycache__/
+*.pyc
+*.wav
+*.npz
+*.keras
+*.h5
+*.zip
+*.hex
+*.elf
+*.bin
+build/
+.venv/
+venv/
+.vscode/
+.env
+.env.*
+training/processed/
+training/models/
+
+# Raw PCM smoke-test sample and its expected output
+test_vector.h
+chain_expected.h
